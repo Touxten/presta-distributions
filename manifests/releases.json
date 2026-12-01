@@ -44,6 +44,31 @@
     "articleUrl": "https://build.prestashop-project.org/news/2026/prestashop-9-2-0-available/"
   },
   {
+    "version": "9.1.7",
+    "tag": "v9.1.7",
+    "date": "Dec 1, 2026",
+    "sourceCommit": "8776a616948653ad8bd2c4fab526871b13399a4c",
+    "prerelease": false,
+    "assets": [
+      {
+        "name": "prestashop_9.1.7.zip",
+        "path": "9.1.7/prestashop_9.1.7.zip",
+        "bytes": 102911890,
+        "sha256": "f5a15639709f5d9c6b49010ac067ad3902f3344919912a42664fbcf3afbc18f5"
+      },
+      {
+        "name": "prestashop_9.1.7.xml",
+        "path": "9.1.7/prestashop_9.1.7.xml",
+        "bytes": 2449349,
+        "sha256": "7de95119af4aecc825ad1ee8f83acd2da89b8e22cc5138c92732ea99f87b7018"
+      }
+    ],
+    "fork": true,
+    "sourceTag": "v9.1.7",
+    "sourceRepo": "https://github.com/Touxten/PrestaShop",
+    "downloadRepo": "https://github.com/Touxten/PrestaShop"
+  },
+  {
     "version": "9.1.6",
     "tag": "v9.1.6",
     "date": "Nov 9, 2026",

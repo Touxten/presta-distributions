@@ -2,9 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const data=JSON.parse(fs.readFileSync('manifests/releases.json'));
 const html=fs.readFileSync('site/index.html','utf8');
-assert.equal(data.length,16);
+assert.equal(data.length,17);
 assert.equal(data.filter(r=>r.prerelease).length,3);
-assert.equal(new Set(data.map(r=>r.version)).size,16);
+assert.equal(new Set(data.map(r=>r.version)).size,17);
 assert.ok(html.includes('29 sept. 2026'));
 assert.ok(!html.includes('{{'));
 assert.ok(!html.includes('href="zip/'));
@@ -22,7 +22,7 @@ for (const fixes of Object.values(security)) {
     assert.ok(fix.source.startsWith('https://github.com/PrestaShop/PrestaShop/'));
   }
 }
-for (const version of ['9.2.1', '9.1.6']) {
+for (const version of ['9.2.1', '9.1.6', '9.1.7']) {
   assert.equal(new Set(security[version].map(fix => fix.source)).size, 18);
   assert.deepEqual(security[version].map(fix => fix.cve).filter(Boolean).sort(), ['CVE-2026-71519', 'CVE-2026-71531']);
 }
@@ -32,7 +32,7 @@ function rowFor(version) {
   return html.split(`<tr id="version-${version}"`)[1].split('</tr>')[0];
 }
 assert.ok(rowFor('9.0.1').includes('6 CVE · 27 avis au total'));
-for (const version of ['9.2.1', '9.1.6']) assert.ok(!rowFor(version).includes('<details'));
+for (const version of ['9.2.1', '9.1.6', '9.1.7']) assert.ok(!rowFor(version).includes('<details'));
 assert.ok(rowFor('9.1.5').includes('2 CVE · 18 avis au total'));
 
 for (const r of data) {

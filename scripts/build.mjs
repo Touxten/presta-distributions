@@ -12,7 +12,7 @@ const versionOrder = new Intl.Collator('en', {numeric: true});
 const severityLabels = {low: 'Faible', medium: 'Modérée', high: 'Élevée', critical: 'Critique'};
 const scoreFormat = new Intl.NumberFormat('fr-FR', {minimumFractionDigits: 1});
 function securityBadge(r) {
-  const version = r.sourceVersion || (r.version === '9.1.6' ? '9.1.5' : r.version);
+  const version = r.sourceVersion || (['9.1.6', '9.1.7'].includes(r.version) ? '9.1.5' : r.version);
   if (version.includes('-')) return '<p class="security">Exposition de la préversion non évaluée</p>';
   const backports = new Set((security[r.version] || []).map(fix => fix.source));
   const affected = advisories.filter(a => versionOrder.compare(version, a.affectedFrom) >= 0
@@ -46,6 +46,10 @@ function releaseBadge(r) {
 const rows=byDate.map(r=>`<tr id="version-${esc(r.version)}" data-kind="${r.fork?'fork':r.prerelease?'preview':'stable'}" data-version="${esc(r.version)}" data-date="${releaseDate(r)}" data-bytes="${r.assets[0].bytes}"><td><strong>${esc(r.label || r.version)}</strong>${releaseBadge(r)}${securityBadge(r)}</td><td class="date">${new Date(r.date+' 12:00:00 UTC').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}</td><td>${(r.assets[0].bytes/1048576).toFixed(1).replace('.',',')} Mo</td><td><a class="download" href="${asset(r,r.assets[0].name)}" aria-label="Télécharger le ZIP ${esc(r.version)}">ZIP <span aria-hidden="true">↗</span></a><a href="${asset(r,r.assets[1].name)}" aria-label="Télécharger le XML ${esc(r.version)}">XML</a><a href="${asset(r,'SHA256SUMS')}" aria-label="Empreintes SHA-256 ${esc(r.version)}">SHA-256</a></td><td>${articleLinks(r)}<a class="source" href="${r.notes || sourceRepo(r)+'/releases/tag/'+(r.sourceTag || r.version)}">Notes de version ↗</a><a class="commit" href="${sourceRepo(r)}/commit/${r.sourceCommit}">${r.sourceCommit.slice(0,8)}</a></td></tr>`).join('\n');
 let template=fs.readFileSync('site/template.html','utf8');
 const news = [
+  { date: "2026-12-01", content: `<h3>9.1.7 communautaire de Thomas Roux</h3>
+<p>Cette édition reprend la 9.1.6 et intègre trois correctifs dans le cœur, sans override : #43419, #43525 et #43579. Les antislashs sont normalisés avant la vérification du domaine pour bloquer le contournement de redirection décrit dans cette PR.</p>
+<p>Les redirections après déconnexion sont aussi limitées aux domaines autorisés et les paramètres back malformés sont neutralisés. La PR #43525 est fusionnée en amont ; #43419 et #43579 étaient encore ouvertes lors de cette compilation. Les 482 tests unitaires ciblés passent. L’installation et la mise à jour de la 9.1.7 n’ont pas été testées de bout en bout.</p>
+<div class="about-links"><a href="#version-9.1.7">ZIP et XML de la 9.1.7 ↗</a><a href="https://github.com/Touxten/PrestaShop/compare/v9.1.6...v9.1.7">Voir les changements ↗</a><a href="https://github.com/PrestaShop/PrestaShop/pull/43419">PR #43419 ↗</a><a href="https://github.com/PrestaShop/PrestaShop/pull/43525">PR #43525 ↗</a><a href="https://github.com/PrestaShop/PrestaShop/pull/43579">PR #43579 ↗</a><a href="https://github.com/Touxten/presta-distributions/blob/main/rapports/tests-9.1.7.md">Rapport de tests ↗</a></div>` },
   { date: "2026-11-09", content: `<h3>PrestaShop 9.2.1 standard</h3>
 <p>Cette compilation du tag officiel 9.2.1 intègre notamment des correctifs de sécurité pour les accès API et le webservice multiboutique.</p>
 <div class="about-links"><a href="#version-9.2.1">ZIP et XML de la 9.2.1 ↗</a><a href="https://github.com/PrestaShop/PrestaShop/releases/tag/9.2.1">Notes officielles ↗</a><a href="${esc(releases.find(r => r.version === '9.2.1').articleUrl)}">Article officiel ↗</a></div>` },
