@@ -22,31 +22,6 @@
     "articleUrl": "https://build.prestashop-project.org/news/2026/prestashop-9-2-2-upcoming-security-release/"
   },
   {
-    "version": "9.1.8",
-    "tag": "v9.1.8",
-    "date": "Dec 17, 2026",
-    "sourceCommit": "cf00dbf809a9af1636a13a65272416c483caf9c5",
-    "prerelease": false,
-    "assets": [
-      {
-        "name": "prestashop_9.1.8.zip",
-        "path": "9.1.8/prestashop_9.1.8.zip",
-        "bytes": 102916476,
-        "sha256": "ad0fb86d911f41e090a6e4d35ccaa91a0ffaafbacbe682f122de182e6e500a15"
-      },
-      {
-        "name": "prestashop_9.1.8.xml",
-        "path": "9.1.8/prestashop_9.1.8.xml",
-        "bytes": 2449515,
-        "sha256": "8edca0ca3a7073354de8ab489c3622d866b34cf9fed890578a2bf67ef6c95060"
-      }
-    ],
-    "fork": true,
-    "sourceTag": "v9.1.8",
-    "sourceRepo": "https://github.com/Touxten/PrestaShop",
-    "notes": "https://github.com/Touxten/presta-distributions/releases/tag/v9.1.8"
-  },
-  {
     "version": "9.2.1",
     "tag": "v9.2.1",
     "date": "Nov 9, 2026",
