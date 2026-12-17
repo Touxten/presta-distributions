@@ -26,6 +26,19 @@ Sources amont : https://github.com/PrestaShop/PrestaShop
 
 La page historique indique utiliser l'outil `tools/build/CreateRelease.php` de
 PrestaShop. Consulter son README au tag correspondant pour les prérequis :
-https://github.com/PrestaShop/PrestaShop/tree/9.2.0/tools/build
+https://github.com/PrestaShop/PrestaShop/tree/9.2.2/tools/build
 
 Les anciens chemins `/zip/` sont conservés sur le serveur pour les liens existants.
+
+La 9.2.2 est compilée depuis le tag officiel `9.2.2`
+(`1e0d8739cc64160a36bb50506e2d352b386b6578`), sans modification des sources,
+avec PHP 8.3 et Node.js 24.13.1. La commande n’utilise pas `--distribution`.
+
+```sh
+COMPOSER_BIN_COMPAT=proxy php tools/build/CreateRelease.php \
+  --version=9.2.2 \
+  --destination-dir=/chemin/vers/release
+```
+
+Les ZIP et leur XML sont contrôlés avant publication. La compilation ne constitue
+pas un test complet d’installation ou de mise à jour sur une boutique.

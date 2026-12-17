@@ -1,5 +1,27 @@
 [
   {
+    "version": "9.2.2",
+    "tag": "v9.2.2",
+    "date": "Dec 17, 2026",
+    "sourceCommit": "1e0d8739cc64160a36bb50506e2d352b386b6578",
+    "prerelease": false,
+    "assets": [
+      {
+        "name": "prestashop_9.2.2.zip",
+        "path": "9.2.2/prestashop_9.2.2.zip",
+        "bytes": 104648867,
+        "sha256": "c43b4d28d96313b42aaa99ea3c2ec0f9daa41a232b67034ef1cb63386db8a671"
+      },
+      {
+        "name": "prestashop_9.2.2.xml",
+        "path": "9.2.2/prestashop_9.2.2.xml",
+        "bytes": 2562119,
+        "sha256": "e51de27ecc948246446ac6e6f003c0fa977962c560a5aab21b314f57a3fa9d77"
+      }
+    ],
+    "articleUrl": "https://build.prestashop-project.org/news/2026/prestashop-9-2-2-upcoming-security-release/"
+  },
+  {
     "version": "9.2.1",
     "tag": "v9.2.1",
     "date": "Nov 9, 2026",
