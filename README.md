@@ -42,3 +42,5 @@ COMPOSER_BIN_COMPAT=proxy php tools/build/CreateRelease.php \
 
 Les ZIP et leur XML sont contrôlés avant publication. La compilation ne constitue
 pas un test complet d’installation ou de mise à jour sur une boutique.
+
+La 9.1.8 communautaire reprend notre 9.1.7 avec le correctif de protection des outils de debug Symfony. Elle est compilée avec `--distribution=okom3pom`. Le [rapport de tests](rapports/tests-9.1.8.md) précise les vérifications et leurs limites.

@@ -2,9 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const data=JSON.parse(fs.readFileSync('manifests/releases.json'));
 const html=fs.readFileSync('site/index.html','utf8');
-assert.equal(data.length,18);
+assert.equal(data.length,19);
 assert.equal(data.filter(r=>r.prerelease).length,3);
-assert.equal(new Set(data.map(r=>r.version)).size,18);
+assert.equal(new Set(data.map(r=>r.version)).size,19);
 assert.ok(html.includes('29 sept. 2026'));
 assert.ok(!html.includes('{{'));
 assert.ok(!html.includes('href="zip/'));
@@ -32,7 +32,12 @@ function rowFor(version) {
   return html.split(`<tr id="version-${version}"`)[1].split('</tr>')[0];
 }
 assert.ok(rowFor('9.0.1').includes('6 CVE · 27 avis au total'));
-for (const version of ['9.2.1', '9.1.6', '9.1.7']) assert.ok(!rowFor(version).includes('<details'));
+for (const version of ['9.2.2', '9.1.6', '9.1.8']) assert.ok(!rowFor(version).includes('<details'));
+for (const version of ['9.2.1', '9.1.7']) {
+  assert.ok(rowFor(version).includes('1 avis au total'));
+  assert.ok(rowFor(version).includes('Accès insuffisamment protégé'));
+  assert.ok(rowFor(version).includes('88392546f0668c1c0100cc300ea1ec0085a617a4'));
+}
 assert.ok(rowFor('9.1.5').includes('2 CVE · 18 avis au total'));
 
 for (const r of data) {

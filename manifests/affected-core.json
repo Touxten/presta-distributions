@@ -322,5 +322,18 @@
       "version": "3.1",
       "severity": "medium"
     }
+  },
+  {
+    "source": "https://github.com/PrestaShop/PrestaShop/commit/88392546f0668c1c0100cc300ea1ec0085a617a4",
+    "sourceLabel": "Correctif officiel",
+    "title": "Accès insuffisamment protégé aux outils de debug Symfony",
+    "description": "Lorsque les outils de debug sont actifs, leur accès peut exposer des données sensibles. Le correctif protège le profiler du back-office et les outils de diagnostic de l’API Admin.",
+    "cve": null,
+    "affectedVersions": [
+      "9.2.1",
+      "9.1.7"
+    ],
+    "fixedIn": "9.2.2",
+    "fixedLabel": "9.2.2 ou 9.1.8 communautaire"
   }
 ]
